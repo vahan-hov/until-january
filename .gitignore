@@ -1,0 +1,9 @@
+# Originals: never published.
+voices/
+photos/
+# Publish only the page and its media.
+/*
+!/.gitignore
+!/index.html
+!/audio/
+!/img/
