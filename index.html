@@ -222,6 +222,64 @@ button{font:inherit;cursor:pointer}
   </button>
 </section>
 
+<style>
+.film{text-align:center;background:var(--bg);padding-top:clamp(8px,2vw,24px);--pp:light-dark(#fffdfb,#f3e7ea);--pi:#87455a}
+.film h2{font-size:clamp(30px,4.6vw,44px);font-style:italic;font-weight:500}
+.cam{display:grid;justify-items:center;margin:clamp(18px,3vw,28px) auto 0;border:0;background:none;padding:0;color:var(--rose);font-weight:700;max-width:22em}
+.cam svg{display:block;width:clamp(190px,52vw,250px);height:auto;overflow:visible;filter:drop-shadow(0 10px 18px light-dark(#e2335f33,#0008))}
+.cam:active svg{transform:scale(.96)}
+.cam.go svg{animation:snap .35s ease-out}
+@keyframes snap{40%{transform:scale(.93) rotate(-2deg)}}
+.cam span{display:block;margin-top:10px;min-height:24px}
+.c1{fill:light-dark(#fff,#3a1424)}.c2{fill:light-dark(#fbd3dc,#4b1a2f)}.c3{fill:light-dark(#f6b8c6,#5e2139)}.c4{fill:light-dark(#3b0b1d,#12050b)}.c5{fill:light-dark(#87455a,#6d2a47)}
+.cr{fill:var(--rose)}.cg{fill:var(--gold)}.cw{fill:var(--win)}
+.cn{fill:var(--win);font:700 14px Nunito,system-ui,sans-serif;text-anchor:middle}
+.pile{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px 16px;max-width:760px;margin:28px auto 0;padding:0 4px}
+.pile:empty{display:none}
+.pc{display:block;border:0;padding:8px 8px 0;background:var(--pp);border-radius:3px;box-shadow:0 10px 24px light-dark(#e2335f2e,#0008);transform:rotate(var(--r));color:var(--pi)}
+.pc img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#2a0e1a}
+.pc span{display:block;font:400 25px/1.5 "Great Vibes",cursive;min-height:44px;padding:4px 0 6px}
+.pc.new{animation:print 1.6s cubic-bezier(.25,.7,.3,1) both}
+.pc.new img{animation:dev 7s ease-out both}
+@keyframes print{from{transform:translateY(-100%);clip-path:inset(100% 0 0 0)}to{transform:rotate(var(--r));clip-path:inset(0 0 0 0)}}
+@keyframes dev{from{filter:sepia(1) brightness(.15) contrast(.5) blur(2px)}35%{filter:sepia(.8) brightness(.45) contrast(.7) blur(1px)}to{filter:sepia(0) brightness(1) contrast(1) blur(0)}}
+.rew{margin-top:24px;min-height:44px;padding:0 20px;border:2px solid var(--rose);border-radius:99px;background:none;color:var(--rose);font-weight:700}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+#flash.go{animation:flash .5s ease-out}
+@keyframes flash{from{opacity:.85}}
+.lb{border:0;padding:0;background:none;max-width:94vw;max-height:94vh;overflow:visible}
+.lb::backdrop{background:#1c0911e0}
+.lb .pc{transform:rotate(-1.5deg);padding:12px 12px 0}
+.lb img{width:auto;height:auto;max-width:min(86vw,900px);max-height:72vh;aspect-ratio:auto;object-fit:contain}
+.lbx{position:absolute;top:-16px;right:-12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--rose);color:#fff;font-size:26px;line-height:1}
+</style>
+<section class="band film">
+  <h2 data-i="filmH">Наша плёнка</h2>
+  <button class="cam" id="cam">
+    <svg viewBox="0 0 220 160" aria-hidden="true">
+      <rect class="c3" x="34" y="8" width="72" height="34" rx="10"/>
+      <rect class="cw" x="44" y="15" width="52" height="16" rx="4"/>
+      <rect class="c1" x="8" y="30" width="204" height="122" rx="26"/>
+      <rect class="cr" x="8" y="90" width="204" height="6"/><rect class="cg" x="8" y="96" width="204" height="6"/><rect class="c3" x="8" y="102" width="204" height="6"/>
+      <path class="c2" d="M8 112H212V126Q212 152 186 152H34Q8 152 8 126Z"/>
+      <rect class="c4" x="50" y="136" width="120" height="5" rx="2.5" opacity=".55"/>
+      <circle class="c2" cx="110" cy="72" r="36"/>
+      <circle class="c4" cx="110" cy="72" r="27"/>
+      <circle class="c5" cx="110" cy="72" r="15"/>
+      <circle class="cw" cx="102" cy="64" r="4.5" opacity=".7"/>
+      <use href="#h" class="cr" x="22" y="46" width="28" height="28"/>
+      <rect class="c4" x="160" y="42" width="36" height="20" rx="6"/>
+      <rect class="c4" x="168" y="66" width="26" height="20" rx="5"/>
+      <text class="cn" id="filmN" x="181" y="81">4</text>
+    </svg>
+    <span id="camL">Нажми на камеру — она напечатает кадр</span>
+  </button>
+  <div class="pile" id="pile"></div>
+  <button class="rew" id="rew" data-i="rew" hidden>Перемотать плёнку</button>
+  <div id="flash" aria-hidden="true"></div>
+  <dialog class="lb" id="lb"><div class="pc"><img id="lbI" alt=""><span id="lbC"></span></div><button class="lbx" id="lbx" aria-label="Закрыть">×</button></dialog>
+</section>
+
 <script>
 {
 const HZ='Asia/Yerevan',RZ='Europe/Moscow';
@@ -239,6 +297,8 @@ function pl(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1
 const T={
 ru:{title:'До нашей встречи',hint:'Нажми куда угодно — и полетят сердечки',from:'Армения',mid:'Краснодар',to:'Ростов-на-Дону',toShort:'Ростов',gap:'Разница — всего час. Пока что.',noteH:'Записка на сегодня',open:'Нажми, чтобы открыть',close:'Нажми, чтобы закрыть',tmrw:'Каждый день — новая записка.',together:'Вместе',
 voiceH:'Мой голос',listen:'Нажми и послушай',stop:'Нажми, чтобы остановить',nyListen:'Послушай',nyStop:'Стоп',vErr:'Не получилось включить. Нажми ещё раз',
+filmH:'Наша плёнка',shoot:'Нажми на камеру — она напечатает кадр',dev:'Проявляется…',rew:'Перемотать плёнку',closeP:'Закрыть',caps:['Не отпускаю','Наш вечер','Ближе','Ветер и ты'],
+out:(n,ph)=>ph===3?'Плёнка закончилась. Дальше снимаем вместе.':n?`Плёнка закончилась. Остальные кадры снимем вместе — через ${n} ${pl(n,['ночь','ночи','ночей'])}.`:'Плёнка закончилась. Остальные кадры снимем вместе — уже сегодня.',
 land:'посадка в Краснодаре в 14:30',road:'и ещё 3–4 часа дороги до Ростова',landed:'Я приземлился и уже еду к тебе',about:'примерно 3–4 часа дороги',
 u:{d:['день','дня','дней'],h:['час','часа','часов'],m:['минута','минуты','минут'],s:['секунда','секунды','секунд']},
 sleeps:n=>n>1?`${n%10===1&&n%100!==11?'Осталась':'Осталось'} ${n} ${pl(n,['ночь','ночи','ночей'])}`:n===1?'Осталась одна ночь':'Сегодня тот самый день',doneS:'Наконец-то вместе',
@@ -249,6 +309,8 @@ sp:{7:'Неделя. Семь ночей. А потом — ты.',3:'Ещё т�
 notes:['На один день ближе к твоему смеху — без телефона между нами.','Все наши ночные звонки были просто репетицией этой встречи.','Где-то между горами и Доном моё сердце уже в пути.','Расстояние — это временно. А ты — нет.','Составь список мест, которые хочешь мне показать. Я хочу увидеть каждое.','Больше всего скучаю по мелочам: твой голос рядом, твоя рука в моей.','Скоро разница во времени между нами станет нулевой.','Займи мне место рядом с собой. Вообще везде.','Если ты это читаешь — я думаю о тебе. Как и всегда.','Каждое «спокойной ночи» по телефону — на одну ночь ближе.','Считаю секунды, как ребёнок перед Новым годом.','Тренируй свои лучшие объятия. Я проверю.']},
 en:{title:'Until I see you again',hint:'Tap anywhere to send a heart',from:'Armenia',mid:'Krasnodar',to:'Rostov-on-Don',toShort:'Rostov',gap:'One hour apart. For now.',noteH:'A note for today',open:'Tap to open',close:'Tap to close',tmrw:'A new note unlocks every day.',together:'Together',
 voiceH:'My voice',listen:'Tap to listen',stop:'Tap to stop',nyListen:'Listen',nyStop:'Stop',vErr:'Couldn’t play. Tap again',
+filmH:'Our film',shoot:'Tap the camera to print a shot',dev:'Developing…',rew:'Rewind the film',closeP:'Close',caps:['Not letting go','Our evening','Closer','The wind and you'],
+out:(n,ph)=>ph===3?'Out of film. From here on, we shoot together.':n?`Out of film. We’ll shoot the rest together in ${n} ${n===1?'sleep':'sleeps'}.`:'Out of film. We’ll shoot the rest together, today.',
 land:'landing in Krasnodar at 14:30',road:'then 3–4 hours on the road to Rostov',landed:'Landed, and on my way to you',about:'about 3–4 hours on the road',
 u:{d:['day','days'],h:['hour','hours'],m:['minute','minutes'],s:['second','seconds']},
 sleeps:n=>n>1?`${n} sleeps to go`:n===1?'One more sleep':"Today's the day",doneS:'Finally together',
@@ -334,6 +396,33 @@ function toggleV(e){
   a.play().catch(()=>{if(aud===a)stopV(true)});
   const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.45,14);
 }
+// Photos in img/, printed one per tap. pos = what the square crop keeps; r = tilt of the print.
+const PICS=[{n:'photo-1',pos:'50% 12%',r:-4},{n:'photo-2',pos:'50% 55%',r:3},{n:'photo-3',pos:'50% 55%',r:-3},{n:'photo-4',pos:'75% 50%',r:4}];
+const pic=n=>`img/${n}.jpg`;
+let shots=Math.min(PICS.length,parseInt(ls.get('cd-film'))||0),devTill=0;
+function card(i,fresh){
+  const b=document.createElement('button'),P=PICS[i];
+  b.className=fresh?'pc new':'pc';b.dataset.k=i;b.style.setProperty('--r',P.r+'deg');
+  b.innerHTML=`<img src="${pic(P.n)}" alt="" style="object-position:${P.pos}"><span></span>`;
+  return b;
+}
+function filmL(){
+  const t=now(),L=T[lang],ph=t<LAND?1:t<ARRIVE?2:3;
+  const v=shots<PICS.length?(Date.now()<devTill?L.dev:L.shoot):L.out(ph===2?0:sleepsLeft(t),ph);
+  if($('camL').textContent!==v)$('camL').textContent=v;
+}
+function film(){
+  const L=T[lang];$('filmN').textContent=PICS.length-shots;$('rew').hidden=shots<PICS.length;
+  for(const b of $('pile').children)b.lastChild.textContent=L.caps[b.dataset.k];
+  $('lbx').setAttribute('aria-label',L.closeP);filmL();
+}
+function snap(){
+  const cam=$('cam');
+  if(shots>=PICS.length){const r=cam.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.4,14);return}
+  $('pile').appendChild(card(shots++,true));ls.set('cd-film',shots);if(!calm.matches)devTill=Date.now()+7000;
+  for(const e of [cam,$('flash')]){e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
+  film();
+}
 function celebrate(el,k){const r=el.getBoundingClientRect();for(let i=0;i<k;i++)setTimeout(()=>burst(innerWidth/2+(Math.random()-.5)*innerWidth*.5,r.top+r.height/2,16),i*420)}
 
 function tick(){
@@ -346,6 +435,7 @@ function tick(){
   wasNY=nyd;
   const vc=clipFor(t);$('voice').hidden=!vc;$('nyV').hidden=!(nyd&&vc);
   if(aud&&vc!==clip)stopV();
+  filmL();
 
   $('cd').hidden=ph===3;$('done').hidden=ph!==3;
   if(ph<3){
@@ -370,7 +460,7 @@ function apply(){
   for(const e of document.querySelectorAll('[data-i]')){const v=L[e.dataset.i];if(typeof v==='string')e.textContent=v}
   $('envL').textContent=$('env').classList.contains('open')?L.close:L.open;
   $('len').setAttribute('aria-pressed',lang==='en');$('lru').setAttribute('aria-pressed',lang==='ru');
-  vLabel();tick();
+  vLabel();film();tick();
 }
 function burst(x,y,n=12){
   if(calm.matches)return;
@@ -392,6 +482,11 @@ $('env').addEventListener('click',()=>{
   if(o){$('msg').textContent=noteText(now());const r=env.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.55,14)}
 });
 $('vb').addEventListener('click',toggleV);$('nyV').addEventListener('click',toggleV);
+$('cam').addEventListener('click',snap);
+$('rew').addEventListener('click',()=>{shots=0;ls.set('cd-film',0);$('pile').replaceChildren();film()});
+$('pile').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;const k=b.dataset.k;$('lbI').src=pic(PICS[k].n);$('lbI').alt=$('lbC').textContent=T[lang].caps[k];$('lb').showModal()});
+$('lb').addEventListener('click',()=>$('lb').close());
+for(let i=0;i<shots;i++)$('pile').appendChild(card(i,false));
 addEventListener('hashchange',()=>{setOff();tick()});
 
 setOff();apply();setInterval(tick,1000);
